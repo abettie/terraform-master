@@ -54,6 +54,12 @@ locals {
       "ns-1517.awsdns-61.org.",
       "ns-1616.awsdns-10.co.uk.",
     ]
+    "sandbox01" = [
+      "ns-191.awsdns-23.com.",
+      "ns-1005.awsdns-61.net.",
+      "ns-1139.awsdns-14.org.",
+      "ns-1780.awsdns-30.co.uk.",
+    ]
     "static" = [
       "ns-209.awsdns-26.com.",
       "ns-995.awsdns-60.net.",
