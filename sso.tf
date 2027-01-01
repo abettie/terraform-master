@@ -168,6 +168,36 @@ resource "aws_ssoadmin_account_assignment" "admin_assignment_sandbox_02" {
   target_type        = "AWS_ACCOUNT"
 }
 
+# readonlyグループにReadOnlyAccessを割り当て(マスターアカウント)
+resource "aws_ssoadmin_account_assignment" "readonly_assignment_master" {
+  instance_arn       = tolist(data.aws_ssoadmin_instances.main.arns)[0]
+  permission_set_arn = aws_ssoadmin_permission_set.readonly_access.arn
+  principal_id       = aws_identitystore_group.readonly.group_id
+  principal_type     = "GROUP"
+  target_id          = aws_organizations_organization.main.master_account_id
+  target_type        = "AWS_ACCOUNT"
+}
+
+# readonlyグループにReadOnlyAccessを割り当て(static-prodアカウント)
+resource "aws_ssoadmin_account_assignment" "readonly_assignment_static_prod" {
+  instance_arn       = tolist(data.aws_ssoadmin_instances.main.arns)[0]
+  permission_set_arn = aws_ssoadmin_permission_set.readonly_access.arn
+  principal_id       = aws_identitystore_group.readonly.group_id
+  principal_type     = "GROUP"
+  target_id          = aws_organizations_account.static_prod.id
+  target_type        = "AWS_ACCOUNT"
+}
+
+# readonlyグループにReadOnlyAccessを割り当て(static-stgアカウント)
+resource "aws_ssoadmin_account_assignment" "readonly_assignment_static_stg" {
+  instance_arn       = tolist(data.aws_ssoadmin_instances.main.arns)[0]
+  permission_set_arn = aws_ssoadmin_permission_set.readonly_access.arn
+  principal_id       = aws_identitystore_group.readonly.group_id
+  principal_type     = "GROUP"
+  target_id          = aws_organizations_account.static_stg.id
+  target_type        = "AWS_ACCOUNT"
+}
+
 # readonlyグループにReadOnlyAccessを割り当て(kidsword-prodアカウント)
 resource "aws_ssoadmin_account_assignment" "readonly_assignment_kidsword_prod" {
   instance_arn       = tolist(data.aws_ssoadmin_instances.main.arns)[0]
@@ -185,6 +215,46 @@ resource "aws_ssoadmin_account_assignment" "readonly_assignment_kidsword_stg" {
   principal_id       = aws_identitystore_group.readonly.group_id
   principal_type     = "GROUP"
   target_id          = aws_organizations_account.kidsword_stg.id
+  target_type        = "AWS_ACCOUNT"
+}
+
+# readonlyグループにReadOnlyAccessを割り当て(multibook-prodアカウント)
+resource "aws_ssoadmin_account_assignment" "readonly_assignment_multibook_prod" {
+  instance_arn       = tolist(data.aws_ssoadmin_instances.main.arns)[0]
+  permission_set_arn = aws_ssoadmin_permission_set.readonly_access.arn
+  principal_id       = aws_identitystore_group.readonly.group_id
+  principal_type     = "GROUP"
+  target_id          = aws_organizations_account.multibook_prod.id
+  target_type        = "AWS_ACCOUNT"
+}
+
+# readonlyグループにReadOnlyAccessを割り当て(multibook-stgアカウント)
+resource "aws_ssoadmin_account_assignment" "readonly_assignment_multibook_stg" {
+  instance_arn       = tolist(data.aws_ssoadmin_instances.main.arns)[0]
+  permission_set_arn = aws_ssoadmin_permission_set.readonly_access.arn
+  principal_id       = aws_identitystore_group.readonly.group_id
+  principal_type     = "GROUP"
+  target_id          = aws_organizations_account.multibook_stg.id
+  target_type        = "AWS_ACCOUNT"
+}
+
+# readonlyグループにReadOnlyAccessを割り当て(sandbox-01アカウント)
+resource "aws_ssoadmin_account_assignment" "readonly_assignment_sandbox_01" {
+  instance_arn       = tolist(data.aws_ssoadmin_instances.main.arns)[0]
+  permission_set_arn = aws_ssoadmin_permission_set.readonly_access.arn
+  principal_id       = aws_identitystore_group.readonly.group_id
+  principal_type     = "GROUP"
+  target_id          = aws_organizations_account.sandbox_01.id
+  target_type        = "AWS_ACCOUNT"
+}
+
+# readonlyグループにReadOnlyAccessを割り当て(sandbox-02アカウント)
+resource "aws_ssoadmin_account_assignment" "readonly_assignment_sandbox_02" {
+  instance_arn       = tolist(data.aws_ssoadmin_instances.main.arns)[0]
+  permission_set_arn = aws_ssoadmin_permission_set.readonly_access.arn
+  principal_id       = aws_identitystore_group.readonly.group_id
+  principal_type     = "GROUP"
+  target_id          = aws_organizations_account.sandbox_02.id
   target_type        = "AWS_ACCOUNT"
 }
 
